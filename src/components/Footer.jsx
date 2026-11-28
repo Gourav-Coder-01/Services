@@ -4,6 +4,12 @@ import { Sparkles, Building2, Phone, Mail, MapPin } from 'lucide-react';
 import logo from '../assets/logo.png';
 import RevealOnScroll from './RevealOnScroll';
 
+const OFFICE_ADDRESS =
+  '84 Sahdev, 60 Feet Road, Vishwas Nagar, Shahdara, Delhi - 110032';
+const MAP_QUERY = encodeURIComponent(
+  '84 Sahdev, 60 Feet Road, Vishwas Nagar, Shahdara, Delhi 110032, India'
+);
+
 export default function Footer() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -180,9 +186,7 @@ export default function Footer() {
               <ul className="space-y-2.5 text-sm">
                 <li className="flex items-start gap-2.5">
                   <Building2 className="w-4 h-4 text-sky-400 shrink-0 mt-1" />
-                  <span className="leading-relaxed">
-                    Sky Tech Net Solutions, Delhi / NCR, India
-                  </span>
+                  <span className="leading-relaxed">{OFFICE_ADDRESS}</span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Phone className="w-4 h-4 text-sky-400 shrink-0" />
@@ -208,8 +212,8 @@ export default function Footer() {
               <div className="mt-4 rounded-xl overflow-hidden border border-slate-800 bg-slate-900 shadow-md">
                 <div className="relative aspect-video w-full">
                   <iframe
-                    title="Sky Tech Net Solutions Location Map — Delhi NCR"
-                    src="https://www.google.com/maps?q=Delhi+NCR,+India&output=embed"
+                    title={`Sky Tech Net Solutions Location Map — ${OFFICE_ADDRESS}`}
+                    src={`https://www.google.com/maps?q=${MAP_QUERY}&output=embed`}
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                     className="w-full h-full border-0"
@@ -219,10 +223,10 @@ export default function Footer() {
                 <div className="px-3 py-2 bg-slate-900/95 border-t border-slate-800 flex items-center justify-between gap-2 text-xs">
                   <span className="inline-flex items-center gap-1.5 text-slate-300 truncate">
                     <MapPin className="w-3.5 h-3.5 text-sky-400 shrink-0" />
-                    <span className="truncate">Delhi / NCR</span>
+                    <span className="truncate">{OFFICE_ADDRESS}</span>
                   </span>
                   <a
-                    href="https://www.google.com/maps/search/?api=1&query=Delhi+NCR,+India"
+                    href={`https://www.google.com/maps/search/?api=1&query=${MAP_QUERY}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-sky-400 hover:text-sky-300 font-semibold whitespace-nowrap"
@@ -243,7 +247,7 @@ export default function Footer() {
               reserved.
             </p>
             <p className="text-slate-400 sm:text-slate-500">
-              Fast • Reliable • Secure • Professional
+              {OFFICE_ADDRESS}
             </p>
           </div>
         </RevealOnScroll>
