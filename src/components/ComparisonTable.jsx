@@ -90,13 +90,9 @@ export default function ComparisonTable({ openEnquiry }) {
                 <div
                   key={row.feature}
                   style={{ transitionDelay: `${idx * 70}ms` }}
-                  className={`p-4 sm:p-5 transition-all duration-500 ease-out ${
+                  className={`p-4 sm:p-5 transition-opacity duration-500 ease-out ${
                     idx % 2 === 0 ? 'bg-slate-800/40' : 'bg-slate-800'
-                  } ${
-                    tableVisible
-                      ? 'opacity-100 translate-y-0'
-                      : 'opacity-0 translate-y-3'
-                  }`}
+                  } ${tableVisible ? 'opacity-100' : 'opacity-0'}`}
                 >
                   <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">
                     {row.feature}
@@ -144,13 +140,9 @@ export default function ComparisonTable({ openEnquiry }) {
                     <tr
                       key={row.feature}
                       style={{ transitionDelay: `${idx * 80}ms` }}
-                      className={`transition-all duration-500 ease-out hover:bg-slate-700/50 ${
+                      className={`transition-[opacity,background-color] duration-500 ease-out hover:bg-slate-700/50 ${
                         idx % 2 === 0 ? 'bg-slate-800/40' : 'bg-slate-800'
-                      } ${
-                        tableVisible
-                          ? 'opacity-100 translate-y-0'
-                          : 'opacity-0 translate-y-3'
-                      }`}
+                      } ${tableVisible ? 'opacity-100' : 'opacity-0'}`}
                     >
                       <td className="py-4 px-6 lg:px-8 font-bold text-slate-300 align-top">
                         {row.feature}
