@@ -3,8 +3,9 @@ import { Routes, Route, useLocation, Link } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import SkyTechServices from './components/SkyTechServices';
-import ProductCatalog from './components/ProductCatalog';
+import GrevolCargoShowcase from './components/GrevolCargoShowcase';
 import GrevolLoaderSection from './components/GrevolLoaderSection';
+import ProductCatalog from './components/ProductCatalog';
 import ComparisonTable from './components/ComparisonTable';
 import ServicesSection from './components/ServicesSection';
 import OtherServices from './components/OtherServices';
@@ -37,7 +38,7 @@ export default function App() {
     companyName: '',
     phone: '',
     city: 'Delhi / NCR',
-    model: 'Mayuri L5 Rattan Cargo (Blue)',
+    model: 'Grevol Loader L5 (EVAUM D016)',
     enquiryType: 'Vehicle Purchase / Quote',
     fleetSize: '1 - 5 Vehicles',
     notes: '',
@@ -82,14 +83,16 @@ export default function App() {
             path="/"
             element={
               <main className="w-full min-w-0">
-                <title>SKY Tech Net Solutions | Mayuri L5 EV Fleet &amp; Online Services</title>
+                <title>SKY Tech Net Solutions | Grevol Loader L5, Mayuri EV Fleet &amp; Online Services</title>
                 <meta
                   name="description"
-                  content="SKY Tech Net Solutions in Delhi / NCR offers commercial EV cargo vehicles (Mayuri L5 Rattan Cargo, Mayuri L5 Closed Body, Grevol Loader L5) and online documentation services."
+                  content="SKY Tech Net Solutions in Delhi / NCR offers commercial EV cargo vehicles (Grevol Loader L5, Mayuri L5 Rattan Cargo, Mayuri L5 Closed Body) and online documentation services."
                 />
                 <link rel="canonical" href={`${SITE_URL}/`} />
 
                 <Hero openEnquiry={openEnquiry} />
+                <GrevolCargoShowcase openEnquiry={openEnquiry} />
+                <GrevolLoaderSection openEnquiry={openEnquiry} />
                 <ProductCatalog
                   rattanColor={rattanColor}
                   setRattanColor={setRattanColor}
@@ -103,7 +106,6 @@ export default function App() {
                   setActiveClosedClip={setActiveClosedClip}
                   openEnquiry={openEnquiry}
                 />
-                <GrevolLoaderSection openEnquiry={openEnquiry} />
                 <ComparisonTable openEnquiry={openEnquiry} />
                 <ServicesSection
                   activeCategory={activeServiceCategory}

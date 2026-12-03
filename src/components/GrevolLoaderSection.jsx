@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import {
   Truck,
   BatteryCharging,
@@ -9,24 +9,27 @@ import {
   CheckCircle2,
   Sparkles,
   ChevronRight,
+  ChevronDown,
+  ChevronUp,
   Layers,
+  Info,
 } from 'lucide-react';
 import RevealOnScroll from './RevealOnScroll';
 import GrevolFront from '../assets/images/Grevol/front.jpg';
 import GrevolBack from '../assets/images/Grevol/back.jpg';
 
 const GREVOL_OFFER_HIGHLIGHTS = [
-  { label: 'Starting Booking / Offer', value: '₹21,000', sub: 'EV gaadi offer', icon: IndianRupee },
-  { label: 'Weekly Easy EMI', value: '₹4,500', sub: 'Flexible weekly plan', icon: Truck },
+  { label: 'Starting Booking / Offer', value: '₹15,000', sub: 'EV gaadi offer', icon: IndianRupee },
+  { label: 'Weekly Easy EMI', value: '₹3,900', sub: 'Flexible weekly plan', icon: Truck },
   { label: 'Certified Range', value: '125+ km', sub: 'Per full charge', icon: Gauge },
   { label: 'Daily Earning Potential', value: '₹2,500 – ₹3,000', sub: 'Commercial logistics', icon: IndianRupee },
 ];
 
 const GREVOL_INCLUDED_BENEFITS = [
-  '4 saal battery warranty (4 Years or 1,20,000 km)',
+  '3 saal battery warranty (4 Years or 1,20,000 km)',
   '3 years tak service and maintenance free',
   '3 years tak insurance free',
-  '4 years fitness company karake degi',
+  '3 years fitness company karake degi',
   '3 years Road side assistance free',
   'No entry — koi bhi No entry nahi chalane par',
   'Finance Available • Exchange Available • Doorstep Delivery',
@@ -95,44 +98,91 @@ const GREVOL_SPEC_GROUPS = [
   },
 ];
 
+const EXTRA_SPEC_DETAILS = [
+  {
+    heading: 'Cargo & Route Suitability',
+    points: [
+      'Enclosed 170 cu ft cargo compartment (2050 × 1480 × 1550 mm) handles up to 750 kg payload for parcels, FMCG, groceries, and distributors.',
+      '250 mm ground clearance and 3.05 m turning radius help navigate tight lanes, markets, and uneven city roads.',
+      'Operates without commercial no-entry restrictions for flexible daytime city deliveries.',
+    ],
+  },
+  {
+    heading: 'Battery, Charging & Drive System',
+    points: [
+      '200 Ah, 51.2 V Lithium Iron Phosphate (LFP) pack delivers 125+ km certified range per full charge.',
+      '2-step differential with 5 kW rated / 10 kW peak motor, 15 Nm torque @ 3500 rpm, 43 kmph top speed, and 22% gradeability.',
+      '2 hrs fast charging @ 100A or 4 hrs standard charging @ 50A, paired with hydraulically actuated drum brakes and regenerative braking.',
+    ],
+  },
+  {
+    heading: 'Ownership, Warranty & Support',
+    points: [
+      '4 years or 1,20,000 km battery and vehicle warranty coverage, plus 4 years fitness handled by the company.',
+      '3 years free service & maintenance, free insurance, and free road side assistance.',
+      'Finance, vehicle exchange, and doorstep delivery options available on enquiry.',
+    ],
+  },
+];
+
 export default function GrevolLoaderSection({ openEnquiry }) {
   const [usageType, setUsageType] = useState('business');
+  const [showMoreDetails, setShowMoreDetails] = useState(false);
+  const detailsRef = useRef(null);
+
+  const handleToggleDetails = () => {
+    setShowMoreDetails((prev) => {
+      const next = !prev;
+      if (next) {
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            if (detailsRef.current) {
+              const top =
+                detailsRef.current.getBoundingClientRect().top + window.scrollY - 84;
+              window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+            }
+          }, 60);
+        });
+      }
+      return next;
+    });
+  };
 
   return (
     <section
       id="grevol-loader"
-      className="py-12 sm:py-16 lg:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-x-clip"
+      className="py-8 sm:py-11 lg:py-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-x-clip"
     >
       <RevealOnScroll>
-        <div className="max-w-3xl mb-8 sm:mb-12">
+        <div className="max-w-3xl mb-6 sm:mb-8">
           <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-emerald-600">
             L5N Electric Cargo Loader
           </span>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 mt-1.5 sm:mt-2 tracking-tight leading-tight">
-            GREVOL LOADER L5 (Grevol EVAUM)
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 mt-1 sm:mt-1.5 tracking-tight leading-tight">
+            GREVOL LOADER L5 (Grevol EVAUM) - Refurbish
           </h2>
-          <p className="text-slate-600 mt-2.5 sm:mt-3 text-sm sm:text-base lg:text-lg leading-relaxed">
+          <p className="text-slate-600 mt-2 text-sm sm:text-base lg:text-lg leading-relaxed">
             Namaste! High-payload enclosed electric cargo loader engineered for commercial fleet owners,
             parcel delivery, and daily business earnings with zero no-entry restrictions.
           </p>
         </div>
       </RevealOnScroll>
 
-      <div className="space-y-8 sm:space-y-12">
+      <div className="space-y-6 sm:space-y-8">
         {/* Offer & Fleet Highlights Card */}
         <RevealOnScroll delay={80}>
           <div className="bg-slate-900 text-white rounded-2xl sm:rounded-3xl border border-slate-800 shadow-xl overflow-hidden">
             <div className="grid grid-cols-1 xl:grid-cols-12">
               {/* Left Key Metrics */}
-              <div className="xl:col-span-7 p-4 sm:p-7 lg:p-10 flex flex-col justify-between border-b xl:border-b-0 xl:border-r border-slate-800">
+              <div className="xl:col-span-7 p-4 sm:p-6 lg:p-8 flex flex-col justify-between border-b xl:border-b-0 xl:border-r border-slate-800">
                 <div>
                   <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-950 border border-emerald-700/70 text-emerald-300 text-[10px] sm:text-xs font-bold uppercase tracking-wider leading-snug">
                     <Sparkles className="w-3.5 h-3.5 shrink-0" />
                     <span>Limited Commercial Offer • L5N Category</span>
                   </div>
 
-                  <h3 className="text-xl sm:text-2xl lg:text-3xl font-black text-white mt-3.5 sm:mt-4 leading-tight">
-                    EV Vehicle Offer — Only ₹21,000
+                  <h3 className="text-xl sm:text-2xl lg:text-3xl font-black text-white mt-3 sm:mt-3.5 leading-tight">
+                    EV Vehicle Offer — Only ₹15,000
                   </h3>
                   <p className="text-slate-300 text-sm sm:text-base mt-2 leading-relaxed">
                     Aap EV gaadi lene ke liye inquiry kar rahe hain? Get a heavy-duty{' '}
@@ -140,7 +190,7 @@ export default function GrevolLoaderSection({ openEnquiry }) {
                     loader with fast LFP charging, weekly EMI ease, and complete ownership peace of mind.
                   </p>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mt-5 sm:mt-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mt-4 sm:mt-5">
                     {GREVOL_OFFER_HIGHLIGHTS.map((item) => {
                       const IconComp = item.icon;
                       return (
@@ -163,7 +213,7 @@ export default function GrevolLoaderSection({ openEnquiry }) {
                 </div>
 
                 {/* Quick Usage Selector */}
-                <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-3.5 sm:gap-4">
+                <div className="mt-5 sm:mt-6 pt-4 sm:pt-5 border-t border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-3.5 sm:gap-4">
                   <div className="min-w-0">
                     <p className="text-xs font-extrabold uppercase tracking-wider text-slate-300 leading-snug">
                       Aap apne use ke liye le rahe ho ya business ke liye?
@@ -200,7 +250,7 @@ export default function GrevolLoaderSection({ openEnquiry }) {
               </div>
 
               {/* Right Included Benefits & Enquiry CTA */}
-              <div className="xl:col-span-5 p-4 sm:p-7 lg:p-10 bg-slate-950/60 flex flex-col justify-between">
+              <div className="xl:col-span-5 p-4 sm:p-6 lg:p-8 bg-slate-950/60 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-2 text-emerald-400 text-xs font-extrabold uppercase tracking-wider">
                     <ShieldCheck className="w-4 h-4 shrink-0" /> Included Ownership Benefits
@@ -209,7 +259,7 @@ export default function GrevolLoaderSection({ openEnquiry }) {
                     Warranty, Service &amp; Road Advantage
                   </h4>
 
-                  <ul className="mt-4 sm:mt-5 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-1 gap-2.5 sm:gap-3">
+                  <ul className="mt-3.5 sm:mt-4 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-1 gap-2 sm:gap-2.5">
                     {GREVOL_INCLUDED_BENEFITS.map((benefit) => (
                       <li
                         key={benefit}
@@ -222,7 +272,7 @@ export default function GrevolLoaderSection({ openEnquiry }) {
                   </ul>
 
                   {/* Responsive Vehicle Front & Back Images */}
-                  <div className="grid grid-cols-2 gap-3 sm:gap-3.5 mt-6">
+                  <div className="grid grid-cols-2 gap-3 sm:gap-3.5 mt-5">
                     <div className="relative aspect-4/3 sm:aspect-16/10 w-full bg-white rounded-xl sm:rounded-2xl p-2 sm:p-2.5 border border-slate-800 overflow-hidden flex items-center justify-center group/front">
                       <img
                         src={GrevolFront}
@@ -251,7 +301,7 @@ export default function GrevolLoaderSection({ openEnquiry }) {
                   </div>
                 </div>
 
-                <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-slate-800 space-y-3">
+                <div className="mt-5 sm:mt-6 pt-4 sm:pt-5 border-t border-slate-800 space-y-2.5">
                   <button
                     type="button"
                     onClick={() =>
@@ -265,7 +315,23 @@ export default function GrevolLoaderSection({ openEnquiry }) {
                     <span>Enquire for Grevol Loader L5</span>
                     <ChevronRight className="w-4 h-4 shrink-0" />
                   </button>
-                  <p className="text-[11px] text-slate-400 text-center leading-relaxed">
+
+                  <button
+                    type="button"
+                    onClick={handleToggleDetails}
+                    aria-expanded={showMoreDetails}
+                    aria-controls="grevol-loader-specs"
+                    className="w-full bg-slate-800/90 hover:bg-slate-800 active:scale-[0.99] text-white border border-slate-700 hover:border-sky-400/60 font-bold py-3 px-5 rounded-xl text-sm transition-all duration-200 inline-flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <span>{showMoreDetails ? 'Hide Specifications' : 'More Details'}</span>
+                    {showMoreDetails ? (
+                      <ChevronUp className="w-4 h-4 text-sky-400 shrink-0" />
+                    ) : (
+                      <ChevronDown className="w-4 h-4 text-sky-400 shrink-0" />
+                    )}
+                  </button>
+
+                  <p className="text-[11px] text-slate-400 text-center leading-relaxed pt-0.5">
                     *Certified range and specifications apply under standard test conditions.
                   </p>
                 </div>
@@ -274,13 +340,17 @@ export default function GrevolLoaderSection({ openEnquiry }) {
           </div>
         </RevealOnScroll>
 
-        {/* Technical Specifications Grid */}
-        <RevealOnScroll delay={140}>
-          <div className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200 shadow-lg p-4 sm:p-7 lg:p-10">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 sm:pb-6 border-b border-slate-200">
+        {/* Technical Specifications Grid (Opened via More Details) */}
+        {showMoreDetails && (
+          <div
+            id="grevol-loader-specs"
+            ref={detailsRef}
+            className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200 shadow-lg p-4 sm:p-6 lg:p-8 space-y-5 sm:space-y-6"
+          >
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 sm:pb-5 border-b border-slate-200">
               <div>
                 <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-sky-600">
-                  <Layers className="w-4 h-4 shrink-0" /> Technical Datasheet
+                  <Layers className="w-4 h-4 shrink-0" /> Technical Datasheet &amp; Specifications
                 </div>
                 <h3 className="text-xl sm:text-2xl lg:text-3xl font-black text-slate-900 mt-1">
                   Grevol EVAUM — L5N Specifications
@@ -292,7 +362,7 @@ export default function GrevolLoaderSection({ openEnquiry }) {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6 mt-5 sm:mt-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
               {GREVOL_SPEC_GROUPS.map((group) => (
                 <div
                   key={group.id}
@@ -351,8 +421,31 @@ export default function GrevolLoaderSection({ openEnquiry }) {
                 </button>
               </div>
             </div>
+
+            {/* Detailed Specification Breakdown */}
+            <div className="pt-4 border-t border-slate-200 grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
+              {EXTRA_SPEC_DETAILS.map((section) => (
+                <div
+                  key={section.heading}
+                  className="rounded-2xl bg-slate-50/80 border border-slate-200/80 p-4 sm:p-5 space-y-2.5"
+                >
+                  <div className="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-slate-900">
+                    <Info className="w-4 h-4 text-sky-600 shrink-0" />
+                    <span>{section.heading}</span>
+                  </div>
+                  <ul className="space-y-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {section.points.map((pt) => (
+                      <li key={pt} className="flex items-start gap-2">
+                        <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0" />
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
-        </RevealOnScroll>
+        )}
       </div>
     </section>
   );

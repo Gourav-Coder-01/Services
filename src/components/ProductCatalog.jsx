@@ -102,7 +102,7 @@ export default function ProductCatalog({
   return (
     <section
       id="catalog"
-      className="py-12 sm:py-16 lg:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-x-clip"
+      className="py-12 sm:py-16 lg:py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-x-clip"
     >
       <RevealOnScroll>
         <div className="max-w-3xl mb-8 sm:mb-12 lg:mb-14">

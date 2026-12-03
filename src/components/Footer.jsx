@@ -42,7 +42,7 @@ export default function Footer() {
     <footer className="bg-slate-950 text-slate-300 border-t border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
-          {/* Brand Column (Spans full width on sm tablets so 2-col links sit balanced below) */}
+          {/* Brand Column */}
           <RevealOnScroll delay={0} className="sm:col-span-2 lg:col-span-1">
             <div className="space-y-4">
               <div className="flex items-center gap-3">
@@ -63,8 +63,8 @@ export default function Footer() {
 
               <p className="text-sm text-slate-400 leading-relaxed max-w-md lg:max-w-none">
                 Fast, reliable, secure, and professional online documentation
-                services and commercial EV cargo fleet solutions (Mayuri L5 &amp;
-                Grevol Loader L5).
+                services and commercial EV cargo fleet solutions (Grevol Cargo
+                L5 EVAUM D016, Grevol Loader L5 &amp; Mayuri L5).
               </p>
 
               <div className="inline-flex items-center gap-2 text-xs font-bold text-sky-400 bg-sky-950/90 border border-sky-800/80 px-3 py-1.5 rounded-lg">
@@ -114,7 +114,7 @@ export default function Footer() {
                     onClick={handleRouteClick}
                     className="inline-block py-1 hover:text-sky-400 transition-colors"
                   >
-                    FASTag Solutions
+                    PAN Card &amp; GST Support
                   </Link>
                 </li>
                 <li>
@@ -123,20 +123,38 @@ export default function Footer() {
                     onClick={handleRouteClick}
                     className="inline-block py-1 hover:text-sky-400 transition-colors"
                   >
-                    PAN Card &amp; Aadhaar Support
+                    Vahan &amp; Parivahan Desk
                   </Link>
                 </li>
               </ul>
             </div>
           </RevealOnScroll>
 
-          {/* EV & Fleet Catalog */}
+          {/* EV & Fleet Catalog (Ordered Grevol Top -> Mayuri Below) */}
           <RevealOnScroll delay={160}>
             <div>
               <h4 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white mb-3.5 sm:mb-4">
                 EV &amp; Fleet Catalog
               </h4>
               <ul className="space-y-1.5 sm:space-y-2 text-sm">
+                <li>
+                  <a
+                    href="#grevol-cargo-showcase"
+                    onClick={(e) => handleSectionClick(e, '#grevol-cargo-showcase')}
+                    className="inline-block py-1 hover:text-emerald-400 transition-colors font-semibold"
+                  >
+                    Grevol Cargo L5 (EVAUM D016)
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#grevol-loader"
+                    onClick={(e) => handleSectionClick(e, '#grevol-loader')}
+                    className="inline-block py-1 hover:text-emerald-400 transition-colors font-semibold"
+                  >
+                    Grevol Loader L5 (750 kg EV)
+                  </a>
+                </li>
                 <li>
                   <a
                     href="#catalog"
@@ -153,15 +171,6 @@ export default function Footer() {
                     className="inline-block py-1 hover:text-sky-400 transition-colors"
                   >
                     Mayuri L5 Loader (Closed Body)
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#grevol-loader"
-                    onClick={(e) => handleSectionClick(e, '#grevol-loader')}
-                    className="inline-block py-1 hover:text-emerald-400 transition-colors font-semibold"
-                  >
-                    Grevol Loader L5 (750 kg EV)
                   </a>
                 </li>
                 <li>

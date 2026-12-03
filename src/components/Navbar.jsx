@@ -5,14 +5,19 @@ import logo from "../assets/logo.png";
 
 const VEHICLE_ITEMS = [
   {
-    href: "#catalog",
-    label: "Mayuri L5 EV Fleet",
-    subtitle: "Rattan Cargo & Closed Body",
+    href: "#grevol-cargo-showcase",
+    label: "Grevol Cargo L5 (EVAUM D016)",
+    subtitle: "16 kWh • 180 km Range • 170 cu ft",
   },
   {
     href: "#grevol-loader",
     label: "Grevol Loader L5",
     subtitle: "750 kg L5N Cargo Loader",
+  },
+  {
+    href: "#catalog",
+    label: "Mayuri L5 EV Fleet",
+    subtitle: "Rattan Cargo & Closed Body",
   },
 ];
 
@@ -50,8 +55,9 @@ const NAV_ITEMS = [
 ];
 
 const TRACKED_SECTIONS = [
-  "#catalog",
+  "#grevol-cargo-showcase",
   "#grevol-loader",
+  "#catalog",
   ...NAV_ITEMS.filter((item) => !item.isRoute).map((item) => item.href),
 ];
 
@@ -61,7 +67,7 @@ export default function Navbar({ openEnquiry }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [vehiclesOpen, setVehiclesOpen] = useState(false);
   const [mobileVehiclesOpen, setMobileVehiclesOpen] = useState(false);
-  const [activeLink, setActiveLink] = useState("#catalog");
+  const [activeLink, setActiveLink] = useState("#grevol-cargo-showcase");
 
   const dropdownRef = useRef(null);
   const closeTimerRef = useRef(null);
@@ -75,8 +81,9 @@ export default function Navbar({ openEnquiry }) {
     location.pathname === "/online-services" ? "/online-services" : activeLink;
 
   const isVehicleSectionActive =
-    effectiveActiveLink === "#catalog" ||
-    effectiveActiveLink === "#grevol-loader";
+    effectiveActiveLink === "#grevol-cargo-showcase" ||
+    effectiveActiveLink === "#grevol-loader" ||
+    effectiveActiveLink === "#catalog";
 
   const clearHoverTimer = () => {
     if (closeTimerRef.current) {
@@ -177,7 +184,7 @@ export default function Navbar({ openEnquiry }) {
         rafId = null;
         if (isProgrammaticScrollRef.current) return;
 
-        const firstSection = document.querySelector("#catalog");
+        const firstSection = document.querySelector("#grevol-cargo-showcase");
         if (
           firstSection &&
           window.scrollY < firstSection.offsetTop - NAVBAR_OFFSET - 80
@@ -525,13 +532,11 @@ export default function Navbar({ openEnquiry }) {
             : "opacity-0 pointer-events-none"
         }`}
       >
-        {/* Full-bleed dark backdrop */}
         <div
           onClick={() => setMobileMenuOpen(false)}
           className="fixed inset-0 bg-slate-950/90 backdrop-blur-md"
         />
 
-        {/* Menu Panel flush below top bar with zero top gap */}
         <nav
           aria-label="Mobile Navigation"
           className={`relative z-10 mt-18 w-full bg-slate-950 border-b border-slate-800 shadow-2xl max-h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain transition-transform duration-200 ease-out ${

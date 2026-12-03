@@ -382,20 +382,20 @@ export default function EnquiryModal({
 
               <div className="pt-1 space-y-2.5">
                 <button
+                  type="button"
+                  onClick={handleWhatsAppDirect}
+                  className="w-full bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-bold py-3 px-4 rounded-xl shadow-sm flex items-center justify-center gap-2 text-xs sm:text-sm transition-all cursor-pointer"
+                >
+                  <MessageCircle className="w-4 h-4 shrink-0" /> Or Enquire Directly on WhatsApp
+                </button>
+
+                <button
                   type="submit"
                   disabled={isSubmitting}
                   className="w-full bg-sky-600 hover:bg-sky-700 active:scale-[0.99] disabled:opacity-60 text-white font-extrabold py-3.5 rounded-xl shadow-md flex items-center justify-center gap-2 text-sm transition-all cursor-pointer"
                 >
                   {isSubmitting ? 'Sending...' : 'Submit Request'}{' '}
                   <ArrowRight className="w-4 h-4 shrink-0" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleWhatsAppDirect}
-                  className="w-full bg-emerald-50 hover:bg-emerald-100 active:scale-[0.99] text-emerald-700 border border-emerald-200 font-bold py-3 sm:py-2.5 rounded-xl flex items-center justify-center gap-2 text-xs transition-all cursor-pointer"
-                >
-                  <MessageCircle className="w-4 h-4 text-emerald-600 shrink-0" /> Or Enquire Directly on WhatsApp
                 </button>
               </div>
             </form>
