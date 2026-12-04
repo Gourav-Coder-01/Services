@@ -1,4 +1,3 @@
-// import React from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Sparkles, Building2, Phone, Mail, MapPin } from 'lucide-react';
 import logo from '../assets/logo.png';
@@ -9,6 +8,11 @@ const OFFICE_ADDRESS =
 const MAP_QUERY = encodeURIComponent(
   '84 Sahdev, 60 Feet Road, Vishwas Nagar, Shahdara, Delhi 110032, India'
 );
+const WHATSAPP_URL = `https://wa.me/919555529034?text=${encodeURIComponent(
+  'Hello Sky Tech Net Solutions, I would like to enquire about your services.'
+)}`;
+const FACEBOOK_URL = 'https://www.facebook.com/';
+const INSTAGRAM_URL = 'https://www.instagram.com/';
 
 export default function Footer() {
   const location = useLocation();
@@ -71,6 +75,70 @@ export default function Footer() {
                 <Sparkles className="w-4 h-4 shrink-0" />
                 <span>Professional Online &amp; Documentation Desk</span>
               </div>
+
+              {/* Social Links */}
+              <div className="flex items-center gap-2.5 pt-1">
+                <a
+                  href={FACEBOOK_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Sky Tech Net Solutions on Facebook"
+                  className="w-9 h-9 rounded-xl bg-slate-900 hover:bg-sky-600 text-slate-300 hover:text-white border border-slate-800 hover:border-sky-500 flex items-center justify-center transition-colors"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    className="w-4 h-4"
+                    aria-hidden="true"
+                  >
+                    <path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V12H8v3h2v6h3v-6h2.2l.8-3H13V9.5c0-.28.22-.5.5-.5Z" />
+                  </svg>
+                </a>
+
+                <a
+                  href={INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Sky Tech Net Solutions on Instagram"
+                  className="w-9 h-9 rounded-xl bg-slate-900 hover:bg-pink-600 text-slate-300 hover:text-white border border-slate-800 hover:border-pink-500 flex items-center justify-center transition-colors"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="w-4 h-4"
+                    aria-hidden="true"
+                  >
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                  </svg>
+                </a>
+
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Chat with Sky Tech Net Solutions on WhatsApp"
+                  className="w-9 h-9 rounded-xl bg-slate-900 hover:bg-emerald-600 text-slate-300 hover:text-white border border-slate-800 hover:border-emerald-500 flex items-center justify-center transition-colors"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="w-4 h-4"
+                    aria-hidden="true"
+                  >
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                  </svg>
+                </a>
+              </div>
             </div>
           </RevealOnScroll>
 
@@ -130,7 +198,7 @@ export default function Footer() {
             </div>
           </RevealOnScroll>
 
-          {/* EV & Fleet Catalog (Ordered Grevol Top -> Mayuri Below) */}
+          {/* EV & Fleet Catalog */}
           <RevealOnScroll delay={160}>
             <div>
               <h4 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-white mb-3.5 sm:mb-4">
@@ -212,7 +280,7 @@ export default function Footer() {
                     href="mailto:Skytechnets@gmail.com"
                     className="hover:text-sky-400 transition-colors break-all py-0.5"
                   >
-                    Skytechnets@gmail.com
+                    support@skytechnets.com
                   </a>
                 </li>
               </ul>

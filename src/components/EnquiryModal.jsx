@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback, useRef } from 'react';
+import { useEffect, useState, useCallback, useRef } from 'react';
 import { X, CheckCircle2, ArrowRight, MessageCircle, AlertCircle } from 'lucide-react';
 
 const GSCRIPT_URL = import.meta.env.VITE_GSCRIPT_URL;
@@ -239,7 +239,7 @@ export default function EnquiryModal({
               </h4>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-md mx-auto">
                 Your enquiry for <strong className="text-sky-600">{enquiryForm.model}</strong> has
-                been logged and emailed to <strong className="break-all">Skytechnets@gmail.com</strong>. Our support
+                been logged and emailed to <strong className="break-all">support@skytechnets.com</strong>. Our support
                 team will contact you shortly.
               </p>
               <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-600">

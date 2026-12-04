@@ -10,6 +10,7 @@ import ComparisonTable from './components/ComparisonTable';
 import ServicesSection from './components/ServicesSection';
 import OtherServices from './components/OtherServices';
 import RoiCalculator from './components/RoiCalculator';
+import CustomerReviews from './components/CustomerReviews';
 import Footer from './components/Footer';
 import ServiceModal from './components/ServiceModal';
 import EnquiryModal from './components/EnquiryModal';
@@ -127,11 +128,11 @@ export default function App() {
             element={
               <main className="min-h-[70dvh] py-4 sm:py-6 lg:py-8 w-full min-w-0 bg-slate-900">
                 <title>
-                  Online &amp; Documentation Services (DL, RC, Insurance, FASTag) | SKY Tech Net Solutions
+                  Online &amp; Documentation Services (DL, RC, Insurance, PAN &amp; GST) | SKY Tech Net Solutions
                 </title>
                 <meta
                   name="description"
-                  content="Get fast assistance for Driving Licence (DL), RC registration, commercial insurance, FASTag, PAN card, online forms, tickets, and Aadhaar services in Delhi / NCR."
+                  content="Get fast assistance for Driving Licence (DL), RC registration, commercial insurance, PAN card, GST, and online documentation services in Delhi / NCR."
                 />
                 <link rel="canonical" href={`${SITE_URL}/online-services`} />
 
@@ -169,6 +170,7 @@ export default function App() {
         </Routes>
       </div>
 
+      <CustomerReviews openEnquiry={openEnquiry} />
       <Footer />
       <WhatsAppButton />
 
