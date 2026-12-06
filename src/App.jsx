@@ -16,7 +16,7 @@ import ServiceModal from './components/ServiceModal';
 import EnquiryModal from './components/EnquiryModal';
 import WhatsAppButton from './components/WhatsAppButton';
 
-const SITE_URL = 'https://skytechnetsolutions.vercel.app';
+const SITE_URL = 'https://skytechnets.com';
 
 export default function App() {
   const location = useLocation();

@@ -11,8 +11,9 @@ const MAP_QUERY = encodeURIComponent(
 const WHATSAPP_URL = `https://wa.me/919555529034?text=${encodeURIComponent(
   'Hello Sky Tech Net Solutions, I would like to enquire about your services.'
 )}`;
-const FACEBOOK_URL = 'https://www.facebook.com/';
-const INSTAGRAM_URL = 'https://www.instagram.com/';
+const FACEBOOK_URL = 'https://www.facebook.com/share/1BiiwboHSK/';
+const INSTAGRAM_URL =
+  'https://www.instagram.com/skytechnetsofficial?utm_source=qr&lqvp=dWZ6aWtpeGcwdGQ=';
 
 export default function Footer() {
   const location = useLocation();
@@ -77,18 +78,18 @@ export default function Footer() {
               </div>
 
               {/* Social Links */}
-              <div className="flex items-center gap-2.5 pt-1">
+              <div className="flex items-center gap-3 pt-1">
                 <a
                   href={FACEBOOK_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Sky Tech Net Solutions on Facebook"
-                  className="w-9 h-9 rounded-xl bg-slate-900 hover:bg-sky-600 text-slate-300 hover:text-white border border-slate-800 hover:border-sky-500 flex items-center justify-center transition-colors"
+                  className="w-11 h-11 rounded-2xl bg-slate-900 hover:bg-sky-600 text-slate-200 hover:text-white border border-slate-800 hover:border-sky-500 flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 shadow-sm"
                 >
                   <svg
                     viewBox="0 0 24 24"
                     fill="currentColor"
-                    className="w-4 h-4"
+                    className="w-5 h-5"
                     aria-hidden="true"
                   >
                     <path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V12H8v3h2v6h3v-6h2.2l.8-3H13V9.5c0-.28.22-.5.5-.5Z" />
@@ -100,16 +101,16 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Sky Tech Net Solutions on Instagram"
-                  className="w-9 h-9 rounded-xl bg-slate-900 hover:bg-pink-600 text-slate-300 hover:text-white border border-slate-800 hover:border-pink-500 flex items-center justify-center transition-colors"
+                  className="w-11 h-11 rounded-2xl bg-slate-900 hover:bg-pink-600 text-slate-200 hover:text-white border border-slate-800 hover:border-pink-500 flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 shadow-sm"
                 >
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="2"
+                    strokeWidth="2.1"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className="w-4 h-4"
+                    className="w-5 h-5"
                     aria-hidden="true"
                   >
                     <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
@@ -123,16 +124,16 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Chat with Sky Tech Net Solutions on WhatsApp"
-                  className="w-9 h-9 rounded-xl bg-slate-900 hover:bg-emerald-600 text-slate-300 hover:text-white border border-slate-800 hover:border-emerald-500 flex items-center justify-center transition-colors"
+                  className="w-11 h-11 rounded-2xl bg-slate-900 hover:bg-emerald-600 text-slate-200 hover:text-white border border-slate-800 hover:border-emerald-500 flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 shadow-sm"
                 >
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="2"
+                    strokeWidth="2.1"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className="w-4 h-4"
+                    className="w-5 h-5"
                     aria-hidden="true"
                   >
                     <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
@@ -277,7 +278,7 @@ export default function Footer() {
                 <li className="flex items-center gap-2.5 min-w-0">
                   <Mail className="w-4 h-4 text-sky-400 shrink-0" />
                   <a
-                    href="mailto:Skytechnets@gmail.com"
+                    href="mailto:support@skytechnets.com"
                     className="hover:text-sky-400 transition-colors break-all py-0.5"
                   >
                     support@skytechnets.com
